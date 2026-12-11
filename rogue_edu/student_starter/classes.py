@@ -14,7 +14,7 @@ Two rules for this file:
    ``view`` and RETURN an Action. The engine does the moving and hitting.
 """
 
-from engine.actions import AttackAction, MoveAction, SpeakAction
+from engine.actions import AttackAction, MoveAction, SpeakAction, WaitAction
 from engine.base_classes import Hero, NPC, Villain
 
 
@@ -74,3 +74,67 @@ class Elder(NPC):
 
     def symbol(self) -> str:
         return "🧙"
+
+
+class Shadow(Villain):
+    """A genin's first summon: new stats, borrowed behavior."""
+
+    def __init__(self, x: int, y: int):
+        super().__init__("Shadow", x, y, hp=15, attack_power=4)
+
+    def act(self, view):
+        dx, dy = view.get_direction_toward_hero(self)
+        if view.distance_to_hero(self) == 1:
+            return AttackAction(dx, dy)   # adjacent: strike from the dark!
+        return MoveAction(dx, dy)         # otherwise: drift closer.
+
+    def symbol(self) -> str:
+        return "👥"
+
+    
+class CowardGoblin(Slime):
+    """A Slime that runs when the fight turns bad."""
+
+    def __init__(self, x, y):
+        super().__init__(x, y)          # Slime's stats, inherited
+        self.name = "Coward Goblin"     # a name of its own
+
+    def act(self, view):
+        if self.hp * 2 < self.max_hp:   # wounded: flee!
+            dx, dy = view.get_direction_toward_hero(self)
+            return MoveAction(-dx, -dy)
+        return super().act(view)        # brave: Slime's chase & bite
+
+    def symbol(self) -> str:
+        return "👺"
+
+    
+class Mimic(Slime):
+    """A box that is more than it appears."""
+
+    def __init__(self, x, y):
+        super().__init__(x, y)          # Slime's chase, inherited
+        self.name = "Suspicious Box"
+        self.max_hp = 30                # the box is tougher than a slime
+        self.hp = 30
+
+    def symbol(self):
+        if self.hp == self.max_hp:      # pristine: still just a box
+            return "📦"
+        return "👹"                      # disturbed: the truth comes out
+
+    def act(self, view):
+        if self.hp == self.max_hp:      # pristine: wait, innocently
+            return WaitAction()
+        return super().act(view)        # disturbed: Slime's chase & bite
+
+
+class Golem(Villain):
+    def __init__(self, x: int, y: int):
+        super().__init__("Stone Golem", x, y, hp=50, attack_power=4)
+
+    def symbol(self):
+        return "🪨"
+    
+    def act(self, view):
+        return WaitAction()

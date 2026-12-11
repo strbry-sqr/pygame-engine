@@ -11,8 +11,7 @@ this file decides WHERE everything starts and WHAT the win condition is.
 from engine.base_classes import Wall
 from engine.core import GameEngine
 
-from student_starter.classes import BraveKnight, Elder, Slime
-
+from student_starter.classes import BraveKnight, CowardGoblin, Elder, Shadow, Slime, Mimic, Golem
 
 def create_game() -> GameEngine:
     """Build and return the ready-to-play 10x10 starter game.
@@ -45,8 +44,16 @@ def create_game() -> GameEngine:
     ]:
         game.add_wall(Wall(name, x, y))
 
-    # -- Enemies (registration order = the order they take turns) --------
+    # -- Enemies (registration order = the order they take turns) --------../venv/Scripts/python.exe app.py
+    game.add_villain(Golem(2, 2))
+
     game.add_villain(Slime(x=7, y=7))
+
+    game.add_villain(Shadow(x=2, y=6))
+
+    game.add_villain(CowardGoblin(x=8, y=4))
+
+    game.add_villain(Mimic(x=8, y=6))
 
     # -- Friendlies -------------------------------------------------------
     game.add_npc(Elder(x=2, y=8))
