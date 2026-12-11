@@ -49,6 +49,8 @@ def create_game() -> GameEngine:
 
     game.add_villain(Slime(x=7, y=7))
 
+    game.add_villain(Slime(x=4, y=7))  # grove guard (Arena-Master)
+
     game.add_villain(Shadow(x=2, y=6))
 
     game.add_villain(CowardGoblin(x=8, y=4))

@@ -68,9 +68,10 @@ class Elder(NPC):
         super().__init__("Elder Maple", x, y)
 
     def interact(self, view):
-        return SpeakAction(
-            "Walls never move, but slimes never sleep. Keep your back to a corner!"
-        )
+    return SpeakAction(
+        "Two slimes now guard this grove, traveler. They strike only when close "
+        "-- keep your back to a corner!"
+    )
 
     def symbol(self) -> str:
         return "🧙"
